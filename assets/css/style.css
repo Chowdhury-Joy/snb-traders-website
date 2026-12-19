@@ -333,7 +333,7 @@ a.utility__item:hover { color: #fff; }
   background: radial-gradient(400px 200px at var(--gx, 80%) 0%, rgba(25,192,192,.14), transparent 70%);
   opacity: 0; transition: opacity .45s var(--ease);
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(25,192,192,.35); }
+.card:hover { transform: translateY(-4px); }
 .card:hover::after { opacity: 1; }
 .deco { position: absolute; top: -19px; right: -46px; width: 176px; height: 104px; pointer-events: none; z-index: -1; opacity: .45; transition: transform .6s var(--ease), opacity .6s var(--ease); }
 .card:hover .deco { transform: translateX(-24px); opacity: 1; }
