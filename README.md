@@ -23,7 +23,7 @@ Built from the Figma design "S N B Traders Website" (Mena Motion file), in plain
 
 ## Still to get from the client (shown on the site in [brackets])
 
-- AIN, BIN and TIN numbers
+- AIN number
 - A few lines from the proprietor for the story on the About page
 - Number of consignments cleared, ICT Division year, reply time in hours
 - A photo of the CEO, Md. Sazzad Hossain
