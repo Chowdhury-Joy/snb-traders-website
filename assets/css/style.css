@@ -275,12 +275,20 @@ a.utility__item:hover { color: #fff; }
 .page-hero .wrap { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; position: relative; z-index: 1; }
 .page-hero .h1 { max-width: 900px; }
 .page-hero .lead { max-width: 720px; }
+/* Hero background (Figma "Vector 1": blurred teal sweep on black) */
+.hero-bg { position: relative; overflow: hidden; isolation: isolate; background: #000; }
+.hero-bg::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../img/hero-bg.svg") center bottom / 100% 100% no-repeat;
+  transform-origin: 70% 100%;
+  animation: heroDrift 16s ease-in-out infinite alternate;
+}
+@keyframes heroDrift { from { transform: none; } to { transform: scale(1.06) translateX(-1.5%); } }
 .glow {
   position: absolute; pointer-events: none; border-radius: 50%;
   background: rgba(15,125,125,.4); filter: blur(110px);
   animation: glow 9s ease-in-out infinite alternate;
 }
-.page-hero .glow { width: 900px; height: 520px; right: -208px; top: -260px; }
 @keyframes glow { from { transform: translate(0,0) scale(1); opacity: .85; } to { transform: translate(-60px, 30px) scale(1.12); opacity: 1; } }
 .crumb a { color: var(--light); }
 .crumb a:hover { color: #fff; }
@@ -606,6 +614,7 @@ a.utility__item:hover { color: #fff; }
   .story .wrap { gap: 56px; }
 }
 @media (max-width: 640px) {
+  .hero-bg::before { background-size: cover; background-position: 72% bottom; }
   body { font-size: 15px; }
   .utility { display: none; }
   .nav .wrap { padding-block: 14px; gap: 8px; }

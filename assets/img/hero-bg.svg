@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1512 800" width="1512" height="800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="g" gradientUnits="objectBoundingBox" x1="0.4916" y1="0.4797" x2="0.5395" y2="0.8753">
+      <stop offset="0" stop-color="#1b4949"/>
+      <stop offset="1" stop-color="#18b9b9"/>
+    </linearGradient>
+    <filter id="b" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="142"/>
+    </filter>
+  </defs>
+  <rect width="1512" height="800" fill="#000"/>
+  <path transform="translate(-237 0)" fill="url(#g)" filter="url(#b)" d="M 0 301.574 C 381.828 415.477 1374.377 778.277 1663.827 211.273 C 1988.628 -424.980 1975.517 559.921 1687.948 757.185 L 131.895 861.852 L 0 301.574 Z"/>
+</svg>
