@@ -23,14 +23,14 @@ Built from the Figma design "S N B Traders Website" (Mena Motion file), in plain
 
 ## Still to get from the client (shown on the site in [brackets])
 
-- Phone / WhatsApp number, email, full office address, Google Map location
-- C&F licence no., AIN, BIN, TIN, association member no.
-- Proprietor name and short bio, a few lines for the story
-- Number of consignments cleared, ICT Division year, reply time
-- A real hero photo (port or cargo) and a client testimonial
+- AIN, BIN and TIN numbers
+- A few lines from the proprietor for the story on the About page
+- Number of consignments cleared, ICT Division year, reply time in hours
+- A client testimonial
 - Facebook page link
+- Confirm that WhatsApp works on 01711 816136 (the WhatsApp buttons use that number)
 
-When the WhatsApp number and Facebook link are known, replace the `contact.html#quick` placeholders (search for `contact.html#quick`) with `https://wa.me/<number>`, `tel:<number>` and the Facebook URL. The quote form is a visual preview: connect it to WhatsApp, email or a form service before launch.
+Contact details, address, map, agency no. 2811, the proprietor (Md. Nazrul Islam) and Harvest Agrovet Ltd are now on the site. The quote form is a visual preview: connect it to WhatsApp, email or a form service before launch.
 
 ## Run locally
 

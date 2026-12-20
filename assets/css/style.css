@@ -1640,20 +1640,44 @@ button, input, textarea, select {
 
 /* ---------- Clients ---------- */
 .client-wall {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
+  --cols: 5;
+  --gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+.client-wall > .client {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
 }
 @media (max-width: 1200px) {
   .client-wall {
-    grid-template-columns: repeat(4, 1fr);
+    --cols: 4;
   }
 }
 @media (max-width: 640px) {
   .client-wall {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    --cols: 2;
+    --gap: 8px;
   }
+}
+
+.client--text {
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  color: #0b3b3b;
+}
+.client--text span {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+.client--text small {
+  font-size: 12px;
+  line-height: 16px;
+  color: #4b6464;
 }
 
 .client {
@@ -1880,6 +1904,16 @@ button, input, textarea, select {
 }
 .contact-row p {
   margin: 0;
+}
+
+.map--live {
+  padding: 0;
+}
+.map--live iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.6) invert(0.9) hue-rotate(160deg) contrast(0.9);
 }
 
 .map {
