@@ -272,6 +272,7 @@
     z-index: -1;
     pointer-events: none;
     background: url("../img/hero-bg.svg") center bottom / 100% 100% no-repeat;
+    opacity: .4;
     transform-origin: 70% 100%;
     animation: heroDrift 16s ease-in-out infinite alternate;
 
