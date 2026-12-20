@@ -1,0 +1,556 @@
+@use "mixins" as *;
+
+/* ---------- Tagline chip ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(15, 125, 125, .12);
+  border: 1px solid rgba(25, 192, 192, .4);
+  color: var(--light);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--bright);
+    flex: none;
+    box-shadow: 0 0 0 0 rgba(25, 192, 192, .6);
+    animation: ping 2.4s var(--ease) infinite;
+  }
+
+  @include respond(sm) {
+    font-size: 12px;
+    line-height: 16px;
+    padding: 4px 8px;
+    gap: 6px;
+    white-space: normal;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: #fff;
+  --btn-line: rgba(255, 255, 255, .3);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid var(--btn-line);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 13px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+
+  .ic {
+    width: 16px;
+    height: 16px;
+    color: currentColor;
+    transition: transform .35s var(--ease);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-hover, rgba(255, 255, 255, .08));
+    transform: translateX(-101%);
+    transition: transform .45s var(--ease);
+  }
+
+  &:hover {
+    &::before {
+      transform: translateX(0);
+    }
+
+    .ic {
+      transform: translateX(4px);
+    }
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &--primary {
+    --btn-bg: var(--accent-dark);
+    --btn-line: rgba(13, 157, 157, .3);
+    --btn-hover: var(--accent);
+    border-width: 2px;
+    padding-block: 13.5px;
+
+    .ic {
+      color: var(--bright);
+    }
+
+    &:hover {
+      box-shadow: 0 10px 30px -10px rgba(25, 192, 192, .55);
+    }
+  }
+
+  &--secondary {
+    --btn-bg: #fff;
+    --btn-fg: var(--accent-dark);
+    --btn-line: #fff;
+    --btn-hover: var(--light);
+
+    .ic {
+      color: var(--accent-dark);
+    }
+  }
+
+  &--ghost {
+    --btn-hover: rgba(255, 255, 255, .08);
+
+    &:hover {
+      border-color: rgba(255, 255, 255, .6);
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  @include respond(sm) {
+    flex-direction: column;
+    width: 100%;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+/* ---------- Utility bar ---------- */
+.utility {
+  background: var(--surface);
+  color: var(--muted);
+  @include type-tight;
+
+  .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 10px;
+  }
+
+  &__group {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+
+    &--right .utility__item:last-child {
+      @include respond(lg) {
+        display: none;
+      }
+    }
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color .2s;
+
+    .ic {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  a.utility__item:hover {
+    color: #fff;
+  }
+
+  @include respond(sm) {
+    display: none;
+  }
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(0, 9, 9, .6);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+
+  .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 18px;
+
+    @include respond(sm) {
+      padding-block: 14px;
+      gap: 8px;
+    }
+  }
+
+  &__links {
+    display: flex;
+    padding: 4px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .1);
+
+    a {
+      padding: 8px 16px;
+      @include type-tight;
+      color: var(--muted);
+      white-space: nowrap;
+      position: relative;
+      transition: color .25s, background-color .25s;
+
+      &:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, .05);
+      }
+
+      &[aria-current="page"] {
+        color: #fff;
+        background: rgba(255, 255, 255, .1);
+      }
+
+      @include respond(xl) {
+        padding-inline: 12px;
+      }
+
+      @include respond(lg) {
+        padding: 14px 4px;
+        font-size: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, .06);
+      }
+    }
+
+    @include respond(lg) {
+      position: fixed;
+      inset: 81px 0 auto 0;
+      flex-direction: column;
+      padding: 16px var(--gutter) 24px;
+      background: rgba(0, 9, 9, .97);
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      transform: translateY(-12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform .35s var(--ease), opacity .35s var(--ease), visibility .35s;
+    }
+
+    @include respond(sm) {
+      inset: 73px 0 auto 0;
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .btn {
+      @include respond(lg) {
+        display: none;
+      }
+    }
+
+    @include respond(sm) {
+      gap: 8px;
+    }
+  }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  @include respond(sm) {
+    gap: 8px;
+  }
+
+  &__mark {
+    width: 100px;
+    height: 44px;
+    flex: none;
+    background: rgba(255, 255, 255, .92) url("../img/snb-logo.jpg") no-repeat;
+    background-size: 131.58% 250%;
+    background-position: 50% 36.67%;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 2px;
+    transition: transform .4s var(--ease);
+
+    @include respond(sm) {
+      width: 84px;
+      height: 37px;
+    }
+  }
+
+  &:hover &__mark {
+    transform: rotate(-2deg) scale(1.03);
+  }
+
+  &__words {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 22px;
+    letter-spacing: -0.03em;
+  }
+
+  &__sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--light);
+    white-space: nowrap;
+  }
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, .15);
+
+  a {
+    padding: 6px 12px;
+
+    @include respond(sm) {
+      padding: 4px 6px;
+    }
+  }
+
+  .is-on {
+    background: #fff;
+    color: var(--accent-dark);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: .04em;
+
+    @include respond(sm) {
+      display: none;
+    }
+  }
+
+  .bn {
+    font-family: var(--font-bn);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--muted);
+
+    &:hover {
+      color: #fff;
+    }
+
+    @include respond(sm) {
+      font-size: 12px;
+    }
+  }
+}
+
+/* CSS-only mobile menu */
+.menu-toggle {
+  display: none;
+
+  &:checked ~ .nav__links {
+    @include respond(lg) {
+      transform: none;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &:checked ~ .nav__right .menu-btn {
+    @include respond(lg) {
+      .ic-menu {
+        display: none;
+      }
+
+      .ic-close {
+        display: block;
+      }
+    }
+  }
+}
+
+.menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+
+  .ic {
+    color: #fff;
+  }
+
+  .ic-close {
+    display: none;
+  }
+
+  @include respond(lg) {
+    display: inline-flex;
+  }
+
+  @include respond(sm) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(160deg, var(--card-a), var(--card-b));
+  border: 1px solid;
+  border-image: linear-gradient(160deg, var(--card-line-a), var(--card-line-b)) 1;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(400px 200px at var(--gx, 80%) 0%, rgba(25, 192, 192, .14), transparent 70%);
+    opacity: 0;
+    transition: opacity .45s var(--ease);
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .deco {
+      transform: translateX(-24px);
+      opacity: 1;
+    }
+
+    .icon-box {
+      background: rgba(15, 125, 125, .3);
+      transform: rotate(-6deg);
+    }
+  }
+}
+
+.deco {
+  position: absolute;
+  top: -19px;
+  right: -46px;
+  width: 176px;
+  height: 104px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .45;
+  transition: transform .6s var(--ease), opacity .6s var(--ease);
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 125, 125, .12);
+  border: 1px solid rgba(25, 192, 192, .3);
+  transition: background-color .3s, transform .45s var(--ease);
+
+  &--50 {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bright);
+  margin-top: auto;
+
+  .ic {
+    width: 14px;
+    height: 14px;
+    transition: transform .3s var(--ease);
+  }
+
+  &:hover .ic {
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- Floating WhatsApp (mobile) ---------- */
+.wa-float {
+  display: none;
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--wa);
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+
+  .ic {
+    color: #fff;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--wa);
+    animation: ring 2s ease-out infinite;
+  }
+
+  @include respond(sm) {
+    display: grid;
+  }
+}

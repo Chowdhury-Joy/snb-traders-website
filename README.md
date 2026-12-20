@@ -1,7 +1,7 @@
 # S N B Traders website
 
 Static website for S N B Traders, customs clearing and forwarding (C&F) agent at Chattogram since 1999.
-Built from the Figma design "S N B Traders Website" (Mena Motion file), in plain HTML and CSS only: no JavaScript, no framework, no build step.
+Built from the Figma design "S N B Traders Website" (Mena Motion file), in plain HTML and Sass (compiled to CSS): no JavaScript, no framework.
 
 ## Pages
 
@@ -9,7 +9,8 @@ Built from the Figma design "S N B Traders Website" (Mena Motion file), in plain
 - `services.html`: Services in detail
 - `about.html`: Story, timeline, values, leadership, full team
 - `contact.html`: Quick contact, quote form, FAQ
-- `assets/css/style.css`: one shared stylesheet
+- `assets/scss/`: modular Sass source files (`style.scss` entry point + partials)
+- `assets/css/style.css`: compiled stylesheet loaded by all pages
 - `assets/img/`: logo, staff photos, client and government logos
 
 ## Animation (CSS only)
@@ -34,6 +35,14 @@ When the WhatsApp number and Facebook link are known, replace the `contact.html#
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder with any static server.
+
+## Styles (Sass)
+
+Install dependencies once with `npm install`, then:
+
+- `npm run build:css` — compile `assets/scss/style.scss` to `assets/css/style.css`
+- `npm run watch:css` — watch SCSS files and recompile on save
+- `npm run build:css:min` — compile minified CSS for production
 
 ## Publish
 

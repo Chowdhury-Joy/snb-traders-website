@@ -1,0 +1,60 @@
+// Breakpoints
+$bp-xl: 1200px;
+$bp-lg: 1080px;
+$bp-sm: 640px;
+
+// Brand & surface tokens
+$colors: (
+  bg: #000909,
+  bg-deep: #000000,
+  surface: #021d1d,
+  surface-2: #022727,
+  card-a: #000101,
+  card-b: #001a1a,
+  card-line-a: #002424,
+  card-line-b: #001414,
+  hero-a: #044343,
+  accent: #0f7d7d,
+  accent-dark: #0d5d5d,
+  accent-line: #0d9d9d,
+  bright: #19c0c0,
+  light: #c9f3f3,
+  "white": #ffffff,
+  muted: #d1d5db,
+  wa: #25d366
+);
+
+$fonts: (
+  sans: '"Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif',
+  mono: '"Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace',
+  ui: '"Inter", system-ui, sans-serif',
+  bn: '"Hind Siliguri", "Noto Sans Bengali", sans-serif'
+);
+
+:root {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+
+  @each $name, $value in $fonts {
+    --font-#{$name}: #{$value};
+  }
+
+  --wrap: 1240px;
+  --gutter: 40px;
+  --section-y: clamp(56px, 7.4vw, 112px);
+
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (max-width: 459px) {
+  :root {
+    --gutter: 16px;
+  }
+}

@@ -1,0 +1,194 @@
+/* ---------- Counter ---------- */
+@property --num {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.count {
+  counter-reset: n var(--num);
+  --num: var(--to);
+
+  &::after {
+    content: counter(n);
+  }
+}
+
+/* ---------- Hero load-in ---------- */
+.load-in > * {
+  animation: fadeUp .8s var(--ease) both;
+
+  @for $i from 1 through 6 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.05 + ($i - 1) * 0.1}s;
+    }
+  }
+}
+
+.load-visual {
+  animation: fadeIn 1s .3s var(--ease) both;
+}
+
+/* ---------- Scroll reveal ---------- */
+@supports (animation-timeline: view()) {
+  .count {
+    animation: count linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+
+  .reveal-stagger > * {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+
+  .tl__line::after {
+    animation: grow linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 55%;
+  }
+
+  .parallax {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: cover;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .count {
+    animation: count 2s var(--ease) .4s both;
+  }
+
+  .tl__line::after {
+    transform: scaleY(1);
+    opacity: .35;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(25, 192, 192, .55); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(25, 192, 192, 0); }
+}
+
+@keyframes sheen {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+@keyframes tick {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes heroDrift {
+  from { transform: none; }
+  to { transform: scale(1.06) translateX(-1.5%); }
+}
+
+@keyframes glow {
+  from { transform: translate(0, 0) scale(1); opacity: .85; }
+  to { transform: translate(-60px, 30px) scale(1.12); opacity: 1; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - 6px)); }
+}
+
+@keyframes count {
+  from { --num: var(--from, 0); }
+  to { --num: var(--to); }
+}
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+  50% { background: var(--bright); box-shadow: 0 0 0 4px rgba(25, 192, 192, .2); }
+}
+
+@keyframes drop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+  60% { transform: translateY(0); }
+}
+
+@keyframes ring {
+  from { transform: scale(1); opacity: .9; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes grow {
+  to { transform: scaleY(1); }
+}
+
+@keyframes drift {
+  from { transform: translateY(40px); }
+  to { transform: translateY(-40px); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .status__row {
+    opacity: 1;
+  }
+
+  .count {
+    --num: var(--to);
+  }
+
+  .tl__line::after {
+    transform: scaleY(1);
+    opacity: .35;
+  }
+}

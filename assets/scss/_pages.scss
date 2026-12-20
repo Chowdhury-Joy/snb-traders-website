@@ -1,0 +1,247 @@
+@use "mixins" as *;
+
+/* ---------- Services page ---------- */
+.svc-list {
+  padding-block: 48px 112px;
+}
+
+.svc-item {
+  display: grid;
+  grid-template-columns: 520fr 656fr;
+  gap: 64px;
+  padding-block: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  align-items: start;
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  &__no {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--bright);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  @include respond(sm) {
+    padding-block: 32px;
+  }
+}
+
+.included {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .mono {
+    color: var(--light);
+  }
+
+  &:hover .check .ic {
+    animation: pop .4s var(--ease) both;
+  }
+}
+
+/* ---------- About page ---------- */
+.story {
+  .wrap {
+    display: grid;
+    grid-template-columns: 560fr 584fr;
+    gap: 96px;
+    align-items: start;
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  &__logo {
+    @include logo-plate;
+    width: 260px;
+    height: 243px;
+    padding: 8px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    @include respond(sm) {
+      width: 180px;
+      height: 168px;
+    }
+  }
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.tl {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 24px;
+  padding-bottom: 32px;
+
+  &__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bright);
+    box-shadow: 0 0 0 4px rgba(15, 125, 125, .3);
+    flex: none;
+  }
+
+  &__line {
+    width: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, .12);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: -32px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--bright);
+      transform-origin: top;
+      transform: scaleY(0);
+    }
+  }
+
+  &:last-child &__line {
+    display: none;
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .mono {
+      color: var(--light);
+    }
+  }
+}
+
+.values {
+  padding-block: 0 96px;
+}
+
+.value {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .ic {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.leaders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  @include respond(lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.leader {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: center;
+
+  &__photo {
+    width: 220px;
+    height: 280px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      transition: transform .8s var(--ease);
+    }
+
+    @include respond(sm) {
+      width: 100%;
+      height: 320px;
+    }
+  }
+
+  &:hover &__photo img {
+    transform: scale(1.06);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 12px;
+
+    .mono {
+      color: var(--light);
+    }
+  }
+
+  @include respond(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Contact page ---------- */
+.quick {
+  padding-bottom: 24px;
+
+  .card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .mono {
+    color: var(--light);
+    margin-top: 24px;
+  }
+
+  .btn {
+    margin-top: 8px;
+  }
+}
