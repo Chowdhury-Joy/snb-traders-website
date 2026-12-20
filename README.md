@@ -26,6 +26,7 @@ Built from the Figma design "S N B Traders Website" (Mena Motion file), in plain
 - AIN, BIN and TIN numbers
 - A few lines from the proprietor for the story on the About page
 - Number of consignments cleared, ICT Division year, reply time in hours
+- A photo of the CEO, Md. Sazzad Hossain
 - A client testimonial
 - Facebook page link
 - Confirm that WhatsApp works on 01711 816136 (the WhatsApp buttons use that number)
