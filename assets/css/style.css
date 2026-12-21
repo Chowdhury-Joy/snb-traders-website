@@ -1854,6 +1854,11 @@ button, input, textarea, select {
 }
 
 /* ---------- Quote form ---------- */
+.quote .mono {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.04em;
+}
 .quote__head {
   max-width: none;
   gap: 24px;
@@ -1879,7 +1884,7 @@ button, input, textarea, select {
 .quote__info .map--live {
   flex: 1;
   height: auto;
-  min-height: 364px;
+  min-height: 240px;
   border: 1px dashed rgba(25, 192, 192, 0.45);
   background: var(--surface-2);
 }
@@ -2048,7 +2053,7 @@ button, input, textarea, select {
 }
 .field textarea {
   resize: vertical;
-  min-height: 72px;
+  min-height: 46px;
 }
 
 .upload {

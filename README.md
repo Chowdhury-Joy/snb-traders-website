@@ -48,3 +48,5 @@ Install dependencies once with `npm install`, then:
 ## Publish
 
 GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+
+When you change the CSS, bump the `?v=` number on the stylesheet link in the four HTML files, so visitors don't see a cached old version (GitHub Pages caches files for about 10 minutes).
