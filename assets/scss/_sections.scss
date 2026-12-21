@@ -44,7 +44,6 @@
     position: relative;
     height: 580px;
     background: linear-gradient(180deg, var(--hero-a), var(--surface));
-    border: 1px solid rgba(255, 255, 255, .12);
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -798,7 +797,6 @@
     aspect-ratio: 264 / 300;
     overflow: hidden;
     background: var(--surface-2);
-    border: 1px solid rgba(25, 192, 192, .4);
 
     img {
       width: 100%;

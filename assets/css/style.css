@@ -855,7 +855,6 @@ button, input, textarea, select {
   position: relative;
   height: 580px;
   background: linear-gradient(180deg, var(--hero-a), var(--surface));
-  border: 1px solid rgba(255, 255, 255, 0.12);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -1158,7 +1157,6 @@ button, input, textarea, select {
 
 .logo-chip {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 2px;
   width: 178px;
   height: 52px;
@@ -1592,7 +1590,6 @@ button, input, textarea, select {
   aspect-ratio: 264/300;
   overflow: hidden;
   background: var(--surface-2);
-  border: 1px solid rgba(25, 192, 192, 0.4);
 }
 .member__photo img {
   width: 100%;
@@ -1682,7 +1679,6 @@ button, input, textarea, select {
 
 .client {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 2px;
   height: 112px;
   padding: 16px 20px;
@@ -1738,7 +1734,6 @@ button, input, textarea, select {
 }
 .gov__logo {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 2px;
   width: 56px;
   height: 56px;
@@ -2355,7 +2350,6 @@ button, input, textarea, select {
 }
 .story__logo {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 2px;
   width: 260px;
   height: 243px;
@@ -2499,7 +2493,6 @@ button, input, textarea, select {
   display: grid;
   place-items: center;
   background: linear-gradient(160deg, var(--accent-dark), var(--surface-2));
-  border: 1px solid rgba(25, 192, 192, 0.4);
 }
 .leader__photo--initials span {
   font-size: 64px;
