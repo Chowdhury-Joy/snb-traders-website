@@ -1854,14 +1854,19 @@ button, input, textarea, select {
 }
 
 /* ---------- Quote form ---------- */
-.quote .wrap {
+.quote__head {
+  max-width: none;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.quote__grid {
   display: grid;
   grid-template-columns: 440fr 752fr;
   gap: 48px;
-  align-items: start;
+  align-items: stretch;
 }
 @media (max-width: 1080px) {
-  .quote .wrap {
+  .quote__grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1871,8 +1876,12 @@ button, input, textarea, select {
   gap: 24px;
   align-items: stretch;
 }
-.quote__info > .tag {
-  align-self: flex-start;
+.quote__info .map--live {
+  flex: 1;
+  height: auto;
+  min-height: 364px;
+  border: 1px dashed rgba(25, 192, 192, 0.45);
+  background: var(--surface-2);
 }
 
 .contact-row {

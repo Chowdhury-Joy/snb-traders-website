@@ -1072,11 +1072,17 @@
 
 /* ---------- Quote form ---------- */
 .quote {
-  .wrap {
+  &__head {
+    max-width: none;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  &__grid {
     display: grid;
     grid-template-columns: 440fr 752fr;
     gap: 48px;
-    align-items: start;
+    align-items: stretch;
 
     @include respond(lg) {
       grid-template-columns: 1fr;
@@ -1089,8 +1095,12 @@
     gap: 24px;
     align-items: stretch;
 
-    > .tag {
-      align-self: flex-start;
+    .map--live {
+      flex: 1;
+      height: auto;
+      min-height: 364px;
+      border: 1px dashed rgba(25, 192, 192, .45);
+      background: var(--surface-2);
     }
   }
 }
