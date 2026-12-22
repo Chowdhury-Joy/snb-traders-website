@@ -32,7 +32,7 @@
 </div></header>
 <main id="main">
 <section class="page-hero hero-bg"><div class="wrap load-in">
-  <span class="tag crumb"><a href="index.html">Home</a>&nbsp;/&nbsp;Contact</span><h1 class="h1">Talk To Our Team Today</h1><p class="lead">Send your documents for a free quote, call us, or message us on WhatsApp. We reply on working days within [X] hours.</p>
+  <span class="tag crumb"><a href="index.html">Home</a>&nbsp;/&nbsp;Contact</span><h1 class="h1">Talk To Our Team Today</h1><p class="lead">Send your documents for a free quote, call us, or message us on WhatsApp.</p>
 </div></section>
 <section class="section quote" id="quote"><div class="wrap">
   <div class="head quote__head reveal"><span class="tag">Get a quote</span><h2 class="h2">Send Us Your Shipment Details</h2><p class="lead">Share what you are bringing in or sending out. We reply with the documents you need and a full cost estimate.</p></div>
@@ -40,19 +40,23 @@
   <div class="quote__info reveal">
     <a class="card contact-row" href="https://wa.me/8801711816136"><span class="contact-row__icon"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span><span class="mono">WhatsApp</span><p>+880 1711-816136</p></span></a><a class="card contact-row" href="tel:+8801711816136"><span class="contact-row__icon"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><span class="mono">Phone</span><p>+880 1711-816136 · +880 1671-994368</p></span></a><a class="card contact-row" href="mailto:snb_traders@gmail.com"><span class="contact-row__icon"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><span class="mono">Email</span><p>snb_traders@gmail.com</p></span></a><a class="card contact-row" href="https://maps.app.goo.gl/tkR9dV9pYZNFspC39"><span class="contact-row__icon"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span><span class="mono">Office</span><p>Hafiz Plaza (3rd floor), 425 Pathantooly Road, Chowmohony, Agrabad, Chattogram</p></span></a>
     <div class="map map--live"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1845.28!2d91.8139239!3d22.3323539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30acd94642f4025b%3A0xcd22ba22f2300e00!2sS%20N%20B%20TRADERS!5e0!3m2!1sen!2sbd!4v1766290000000!5m2!1sen!2sbd" title="S N B Traders office on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
-  <form class="form reveal" action="#sent" method="get">
+  <form class="form reveal" action="https://formsubmit.co/snb_traders@gmail.com" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="New quote request from snbtraders website">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://chowdhury-joy.github.io/snb-traders-website/contact.html#sent">
+    <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
     <h3 class="h3">Request A Free Quote</h3>
     <fieldset class="seg"><legend class="sr-only">Shipment type</legend>
       <input type="radio" name="type" id="t-import" value="import" checked><label class="mono" for="t-import">Import</label>
       <input type="radio" name="type" id="t-export" value="export"><label class="mono" for="t-export">Export</label>
       <input type="radio" name="type" id="t-freight" value="freight"><label class="mono" for="t-freight">Freight only</label></fieldset>
-    <div class="form__row"><label class="field"><span class="mono">Full name</span><input type="text" name="name" placeholder="Your name"></label><label class="field"><span class="mono">Company</span><input type="text" name="company" placeholder="Company name"></label></div>
-    <div class="form__row"><label class="field"><span class="mono">Phone / WhatsApp</span><input type="tel" name="phone" placeholder="+880"></label><label class="field"><span class="mono">Email</span><input type="email" name="email" placeholder="you@company.com"></label></div>
+    <div class="form__row"><label class="field"><span class="mono">Full name</span><input type="text" name="name" placeholder="Your name" required></label><label class="field"><span class="mono">Company</span><input type="text" name="company" placeholder="Company name"></label></div>
+    <div class="form__row"><label class="field"><span class="mono">Phone / WhatsApp</span><input type="tel" name="phone" placeholder="+880" required></label><label class="field"><span class="mono">Email</span><input type="email" name="email" placeholder="you@company.com"></label></div>
     <div class="form__row"><label class="field"><span class="mono">Port</span><input type="text" name="port" placeholder="Chattogram Port"></label><label class="field"><span class="mono">Product</span><input type="text" name="product" placeholder="e.g. ceramic tiles, machinery"></label></div>
     <label class="field"><span class="mono">Shipment details</span><textarea name="details" rows="1" placeholder="Quantity, weight, origin port, expected arrival date"></textarea></label>
-    <label class="upload"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><p>Upload invoice, packing list or B/L</p><p class="small dim">PDF, JPG or PNG up to 10 MB each</p><input type="file" name="docs" multiple accept=".pdf,.jpg,.jpeg,.png" aria-label="Upload documents"></label>
-    <div class="form__submit"><span class="small dim">We reply within [X] working hours.</span><button class="btn btn--primary" type="submit">Send request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-    <div class="form__sent" id="sent" role="status"><p class="small">Thanks. This is a preview form: sending will be connected to S N B Traders' WhatsApp or email once their contact details are confirmed.</p></div>
+    <label class="upload"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><p>Upload invoice, packing list or B/L</p><p class="small dim">PDF, JPG or PNG, up to 10 MB in total</p><input type="file" name="attachment" multiple accept=".pdf,.jpg,.jpeg,.png" aria-label="Upload documents"></label>
+    <div class="form__submit"><button class="btn btn--primary" type="submit">Send request<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+    <div class="form__sent" id="sent" role="status"><p class="small">Thanks, your request has reached S N B Traders. We will reply with the documents you need and a cost estimate.</p></div>
   </form>
   </div>
 </div></section>
