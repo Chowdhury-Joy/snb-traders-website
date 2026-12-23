@@ -2846,3 +2846,257 @@ button, input, textarea, select {
     opacity: 0.35;
   }
 }
+
+/* ---------- Mobile: 2-column cards ---------- */
+@media (max-width: 640px) {
+  .grid-3,
+  .grid-4,
+  .creds__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* the tool previews need the full width */
+  .grid-3:has(> .tool) {
+    grid-template-columns: 1fr;
+  }
+
+  /* an odd last card spans both columns */
+  .grid-3 > :last-child:nth-child(odd),
+  .grid-4 > :last-child:nth-child(odd),
+  .creds__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .grid-3 .h4,
+  .grid-4 .h4,
+  .creds__grid .h4 {
+    font-size: 16px;
+    line-height: 21px;
+  }
+
+  .grid-3 .h3 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .grid-3 .body,
+  .grid-4 .body,
+  .gov__meta {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .svc {
+    padding: 18px 14px;
+    gap: 10px;
+  }
+
+  .svc .icon-box {
+    width: 40px;
+    height: 40px;
+  }
+
+  .svc .link {
+    font-size: 11px;
+    margin-top: auto;
+  }
+
+  .value,
+  .gov,
+  .cred {
+    padding: 18px 14px;
+  }
+
+  .steps .step {
+    padding: 14px;
+  }
+
+  .steps .step .h4 {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .steps .step p {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .steps .step-cta {
+    padding: 18px 14px;
+    min-height: 0;
+  }
+
+  .cred .mono {
+    font-size: 11px;
+    line-height: 15px;
+  }
+}
+
+/* ---------- Mobile: motion ---------- */
+@media (max-width: 640px) {
+  /* gentle, constant movement on card icons */
+  .svc .icon-box .ic {
+    animation: bob 3.2s ease-in-out infinite;
+  }
+
+  .grid-4 > :nth-child(2n) .icon-box .ic {
+    animation-delay: -1.6s;
+  }
+
+  .hero__visual.load-visual {
+    animation: fadeIn 1s .3s var(--ease) both, float 6s 1.3s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 640px) {
+  @supports (animation-timeline: view()) {
+    /* cards slide in from their own side, the right column a beat later */
+    .reveal-stagger > :nth-child(odd) {
+      animation: inLeft linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .reveal-stagger > :nth-child(even) {
+      animation: inRight linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 75%;
+    }
+
+    .reveal-stagger > :last-child:nth-child(odd):not(:first-child) {
+      animation-name: inUp;
+    }
+
+    /* icons pop as their card arrives */
+    .svc .icon-box,
+    .value > .ic,
+    .cred > .ic,
+    .gov__logo {
+      animation: iconPop linear both;
+      animation-timeline: view();
+      animation-range: entry 25% entry 90%;
+    }
+
+    /* photos settle from a slight zoom */
+    .member__photo img,
+    .leader__photo img,
+    .story__logo img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    /* section labels slide in, headings rise */
+    .head .tag,
+    .head > .mono:first-child {
+      animation: tagIn linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+
+    .head .h2 {
+      animation: headUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    /* the client logos rise one after another */
+    .client {
+      animation: inUp linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* list ticks draw in on the services page */
+    .svc-item li {
+      animation: tick linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 80%;
+    }
+  }
+}
+
+@keyframes inLeft {
+  from { opacity: 0; transform: translateX(-36px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes inRight {
+  from { opacity: 0; transform: translateX(36px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes inUp {
+  from { opacity: 0; transform: translateY(36px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes iconPop {
+  0% { opacity: 0; transform: scale(.3) rotate(-25deg); }
+  70% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes settle {
+  from { transform: scale(1.18); filter: saturate(.4); }
+  to { transform: none; filter: none; }
+}
+
+@keyframes tagIn {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes headUp {
+  from { opacity: 0; transform: translateY(28px); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* keep slide-in cards from widening the page */
+@media (max-width: 640px) {
+  main {
+    overflow-x: clip;
+  }
+}
+
+/* team: a 2-column grid on phones instead of a swipe row */
+@media (max-width: 640px) {
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+
+  .team-grid .member {
+    padding: 8px 8px 16px;
+    gap: 12px;
+  }
+
+  .team-grid .member__info {
+    padding-inline: 4px;
+  }
+
+  .team-grid .member .h4 {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .team-grid .member .mono {
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  .swipe-hint {
+    display: none;
+  }
+}
