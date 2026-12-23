@@ -28,7 +28,7 @@ Built from the Figma design "S N B Traders Website" (Mena Motion file), in plain
 - A client testimonial
 - Facebook page link
 
-Contact details, address, map, agency no. 2811, the proprietor (Md. Nazrul Islam) and Harvest Agrovet Ltd are now on the site. The quote forms (Home and Contact) send to snb_traders@gmail.com through FormSubmit (formsubmit.co, no account, HTML only). The first submission sends an activation mail to that inbox; nothing is delivered until someone with access clicks Activate in it. After activation, FormSubmit offers a random alias you can put in the form action instead of the bare address. If the site moves to its own domain, update the _next URLs. Files: up to 10 MB in total per request.
+Contact details, address, map, agency no. 2811, the proprietor (Md. Nazrul Islam) and Harvest Agrovet Ltd are now on the site. The quote forms (Home and Contact) send to snb_traders@gmail.com through FormSubmit (formsubmit.co, no account, HTML only). The first submission sends an activation mail to that inbox; nothing is delivered until someone with access clicks Activate in it. After activation, FormSubmit offers a random alias you can put in the form action instead of the bare address. If the site moves to its own domain, update the _next URLs. Page links have no .html (about, services, contact): GitHub Pages serves them; other hosting needs a rewrite rule. Files: up to 10 MB in total per request.
 
 ## Run locally
 
