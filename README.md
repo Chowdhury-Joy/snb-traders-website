@@ -24,7 +24,7 @@ Built from the Figma design "S N B Traders Website" (Mena Motion file), in plain
 ## Still to get from the client (shown on the site in [brackets])
 
 - A few lines from the proprietor for the story on the About page
-- Number of consignments cleared, ICT Division year
+- ICT Division year
 - A client testimonial
 - Facebook page link
 
