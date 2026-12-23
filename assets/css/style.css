@@ -3100,3 +3100,8 @@ button, input, textarea, select {
     display: none;
   }
 }
+
+/* an odd last credential card spans the row */
+.creds__grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
